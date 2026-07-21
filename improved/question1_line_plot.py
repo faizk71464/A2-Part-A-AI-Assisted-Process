@@ -48,33 +48,19 @@ def analyze_quadratic_trend(x, y):
     print("\n📐 Quadratic Analysis:")
     print("-" * 40)
 
-    # Calculate rate of change
-    dy = np.diff(y)
-    dx = np.diff(x)
-    slope = dy / dx
-
     print(f"Symmetry: x² is symmetric about x=0")
     print(f"Minimum value: y = 0 at x = 0")
     print(f"Rate of change:")
     print(f"   From x=-10 to 0: Decreasing (slope negative)")
     print(f"   From x=0 to 10: Increasing (slope positive)")
-
-    # Calculate area under curve (approximate) - FIXED
-    # Using np.trapezoid instead of np.trapz (newer NumPy)
+    
+    # Calculate area using scipy
     try:
-        # Try new function name first
-        area = np.trapezoid(y, x)
-    except AttributeError:
-        # Fallback to old function name
-        area = np.trapz(y, x)
-    
-    print(f"\nApproximate area under curve: {area:.2f} square units")
-    
-    # Additional analysis
-    print(f"\n📊 Additional Statistics:")
-    print(f"   Maximum y value: {max(y)}")
-    print(f"   Minimum y value: {min(y)}")
-    print(f"   Range of y values: {max(y) - min(y)}")
+        from scipy import integrate
+        area = integrate.simpson(y, x)
+        print(f"\nApproximate area under curve: {area:.2f} square units")
+    except:
+        print(f"\nArea calculation skipped (scipy not available)")
 
 
 if __name__ == "__main__":
